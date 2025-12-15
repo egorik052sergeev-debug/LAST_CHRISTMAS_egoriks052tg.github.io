@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Last Christmas</title>
+
+    <!-- Рождественский шрифт -->
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #d62839, #8b0f1a);
+        }
+
+        button {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #c4162a, #e63946);
+            border: none;
+            color: white;
+            font-size: clamp(48px, 10vw, 96px);
+            font-family: 'Mountains of Christmas', cursive;
+            cursor: pointer;
+            letter-spacing: 3px;
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        /* СНЕГ */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 1em;
+            pointer-events: none;
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<button onclick="playMusic()">Last Christmas</button>
+
+<audio id="music">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const audio = document.getElementById("music");
+    audio.volume = 0;
+
+    function playMusic() {
+        audio.play();
+        let v = 0;
+        const fade = setInterval(() => {
+            if (v < 1) {
+                v += 0.02;
+                audio.volume = v;
+            } else {
+                clearInterval(fade);
+            }
+        }, 100);
+    }
+
+    // Генерация снега
+    function createSnowflake() {
+        const snowflake = document.createElement("div");
+        snowflake.className = "snowflake";
+        snowflake.innerText = "❄";
+
+        snowflake.style.left = Math.random() * window.innerWidth + "px";
+        snowflake.style.fontSize = Math.random() * 20 + 10 + "px";
+        snowflake.style.animationDuration = Math.random() * 5 + 5 + "s";
+
+        document.body.appendChild(snowflake);
+
+        setTimeout(() => {
+            snowflake.remove();
+        }, 10000);
+    }
+
+    setInterval(createSnowflake, 200);
+</script>
+
+</body>
+</html>
